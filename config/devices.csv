@@ -1,0 +1,3 @@
+name,ip,username,password,device_type
+sw1,172.25.0.211,admin,admin123,hp_comware
+sw2,172.25.0.212,admin,admin123,hp_comware
