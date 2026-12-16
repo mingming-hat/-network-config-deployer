@@ -14,9 +14,9 @@ if __name__ == "__main__":
             h3c_object = H3Cdevice(**i)
             backup_argument = h3c_object.connect_method()
 #传递参数至backup.py,在调用
-            backup_object.backup_method(h3c_object.name,backup_argument)
+            backup_object.backup_method(h3c_object.name,h3c_object.ip,backup_argument)
 
 #调用connect.py
-h3c_object.connect_method()
+            # h3c_object.connect_method()
 
 

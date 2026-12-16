@@ -23,7 +23,6 @@ class H3Cdevice():
             )
             run_config= connect_list.send_command("display current-configuration")
             print(f"交换机名称:{self.name},ip地址:{self.ip}-----交换机连接成功")
-            print(run_config)
             return run_config
         except Exception as e:
             print(f"交换机名称:{self.name},ip地址:{self.ip}------连接失败,{e}")
