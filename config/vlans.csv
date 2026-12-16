@@ -1,0 +1,3 @@
+device_name,vlan_id,name,state
+sw1,10,ceshi,present
+sw2,10,haha,absent
