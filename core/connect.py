@@ -14,6 +14,7 @@ class H3Cdevice():
         self.device_type = device_type
 #连接交换机
     def connect_method(self):
+        connect_list = None
         try:
             connect_list = ConnectHandler(
                 device_type = self.device_type,
@@ -27,5 +28,6 @@ class H3Cdevice():
         except Exception as e:
             print(f"交换机名称:{self.name},ip地址:{self.ip}------连接失败,{e}")
         finally:
-            connect_list.disconnect()
+            if connect_list is not None:
+                connect_list.disconnect()
 
