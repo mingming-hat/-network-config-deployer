@@ -34,7 +34,10 @@ def wechat_push(wechat_devices):
 
     payload = {
         "msgtype": "text",
-        "text": {"content": "\n\n".join(messages)},
+        "text": {
+            "content": "\n\n".join(messages)
+            or "设备备份状态正常：当前没有设备需要处理。"
+        },
     }
 
     response = requests.post(url, json=payload, timeout=10)

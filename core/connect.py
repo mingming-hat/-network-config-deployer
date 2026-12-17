@@ -27,6 +27,8 @@ class H3Cdevice():
             return run_config
         except Exception as e:
             print(f"交换机名称:{self.name},ip地址:{self.ip}------连接失败,{e}")
+            raise
+
         finally:
             if connect_list is not None:
                 connect_list.disconnect()
