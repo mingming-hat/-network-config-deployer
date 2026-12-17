@@ -9,12 +9,15 @@ backup_object = H3cbackup()
 if __name__ == "__main__":
 
     with open("config/devices.csv",'r',newline="",encoding="utf-8") as f:
+        #转换成字典
         filereader = csv.DictReader(f)
         #空列表存推送企业微信字段
         msg_wechat = []
         for i in filereader:
             try:
+                #解包交给h3c_object
                     h3c_object = H3Cdevice(**i)
+                #调用方法并原路返回结果，有return有返回，没有就不返回
                     backup_argument = h3c_object.connect_method()
 #调用connect.py
             # h3c_object.connect_method()
