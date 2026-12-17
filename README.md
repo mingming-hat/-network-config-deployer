@@ -17,6 +17,6 @@
 - 新版 Paramiko 删了 SHA-1 kex 算法，连老 H3C 会报 `IncompatiblePeer`，降级 paramiko 解决
 - `h3c.connect()` 里 `self` 本身就是对象，不需要再 `h3c.connect(h3c)` 重复传
 - 数据传参,数据流,命名规则统一形参统一加_param 
-- 企业推送字符拼接，mian文件里做成功失败判断，重复调用问题，alarm文件计数器分开计算成功或者失败问题,传参问题，
+- 企业微信推送字符拼接，mian文件里做成功失败判断，重复调用问题，alarm文件计数器分开计算成功或者失败问题,传参问题，
 - 通过backup.py的return返回结果交给alarm里做判断状态
 - 企业微信异常不能返回none,要用raise把异常抛出调用出main，做异常处理
