@@ -15,7 +15,10 @@ def wechat_push(wechat_devices):
     url = f"https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key={webhook_key}"
     messages = []
     for device in wechat_devices:
+        print(device)
+        #取出设备result字段，在赋值给result
         result = device["result"]
+        print(result)
 
         if result["success"]:
             status = "成功"
