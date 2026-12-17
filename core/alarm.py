@@ -1,8 +1,9 @@
 from core.backup import H3cbackup
 from core.connect import H3Cdevice
+
+
 import os
 import requests
-from datetime import datetime
 
 
 def wechat_push(wechat_devices):
@@ -23,10 +24,8 @@ def wechat_push(wechat_devices):
             status = "失败"
             count_text = f"失败次数：{result['失败次数']}"
 
-        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         messages.append(
             f"设备备份{status}\n"
-            f"时间：{timestamp}\n"
             f"设备：{device['name']}\n"
             f"IP：{device['ip']}\n"
             f"结果：{result['message']}\n"
