@@ -33,3 +33,4 @@ class H3Cdevice():
             if connect_list is not None:
                 connect_list.disconnect()
 
+

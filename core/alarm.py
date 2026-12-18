@@ -12,7 +12,7 @@ def wechat_push(wechat_devices):
     if not webhook_key:
         raise RuntimeError("未设置环境变量 WECHAT_WEBHOOK_KEY")
 
-    url = f"https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key={webhook_key}"
+    url = f"https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key={webhook_key1}"
     messages = []
     for device in wechat_devices:
         print(device)

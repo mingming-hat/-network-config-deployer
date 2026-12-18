@@ -2,9 +2,11 @@ from core import connect
 from core.connect import H3Cdevice
 from core.backup import H3cbackup
 from core.alarm import wechat_push
+from core.vlan_connect import Vlan_category
+from core.deploy import load_vlan_plan
 import os
 import csv
-#创建对象
+#创建对象#
 backup_object = H3cbackup()
 if __name__ == "__main__":
 
@@ -15,13 +17,25 @@ if __name__ == "__main__":
         msg_wechat = []
         for i in filereader:
             try:
-                #解包交给h3c_object
+                    #解包交给h3c_object-----connect.py文件
                     h3c_object = H3Cdevice(**i)
-                #调用方法并原路返回结果，有return有返回，没有就不返回
+                    # 解包交给vlan_object ------vlan_connect.py文件
+                    vlan_object = Vlan_category(**i)
+
+                    #调用方法并原路返回结果，有return有返回，没有就不返回
                     backup_argument = h3c_object.connect_method()
-#调用connect.py
-            # h3c_object.connect_method()
-#企业微信传参，并返回结果给result，
+                    #调用vlan连接的方法，return结果返回
+                    vlan_accept = vlan_object.vlan_method()
+                    print(vlan_accept)
+                    #用实参接住数据传给vlan作比较
+                    vlan_plan_argument = load_vlan_plan("config/vlans.csv")
+                    device_vlan_plan = vlan_object.vlan_contrast(vlan_plan_argument)
+                    print(device_vlan_plan)
+
+
+                    #调用connect.py
+                    # h3c_object.connect_method()
+                    #企业微信传参，并返回结果给result，
                     result = backup_object.backup_method(h3c_object.name, h3c_object.ip, backup_argument)
             except Exception as e:
                     backup_object.fail_count += 1
@@ -38,4 +52,5 @@ if __name__ == "__main__":
 
 #调用msg_wechat列表
 wechat_push(msg_wechat)
+
 
