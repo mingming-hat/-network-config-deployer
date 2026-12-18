@@ -26,11 +26,14 @@ if __name__ == "__main__":
                     backup_argument = h3c_object.connect_method()
                     #调用vlan连接的方法，return结果返回
                     vlan_accept = vlan_object.vlan_method()
-                    print(vlan_accept)
+                    # print(vlan_accept)
                     #用实参接住数据传给vlan作比较
                     vlan_plan_argument = load_vlan_plan("config/vlans.csv")
-                    device_vlan_plan = vlan_object.vlan_contrast(vlan_plan_argument)
-                    print(device_vlan_plan)
+                    vlan_ids_argument = vlan_object.parse_vlan_ids(vlan_accept)
+                    device_vlan_plan = vlan_object.vlan_contrast(vlan_plan_argument,vlan_ids_argument)
+                    print(vlan_ids_argument)
+                    # print(device_vlan_plan)
+                    #传vlan的切片值parse_vlan_ids
 
 
                     #调用connect.py

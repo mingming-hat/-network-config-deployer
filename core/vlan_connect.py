@@ -1,7 +1,4 @@
 from netmiko import ConnectHandler
-import csv
-from core.deploy import validate_vlan_plan
-from core import connect
 
 
 class Vlan_category():
@@ -20,11 +17,30 @@ class Vlan_category():
             password=self.password,
         )
         print(f"交换机名称:{self.name},ip地址:{self.ip}-----vlan交换机连接成功")
-        return vlan_list.send_command("display vlan")
-    def vlan_contrast(self, vlan_plan_param):
+        # return vlan_list.send_command("display vlan")
+        #把返回值赋值给vlan_text
+        vlan_text = vlan_list.send_command("display vlan")
+        return vlan_text
+        #字符串切片加工
+
+    def parse_vlan_ids(self,vlan_text):
+        vlan_section = vlan_text.split("The VLANs include:", 1)[1]
+        #提取出来的vlan10装进集合里面
+        vlan_ids = set()
+        for item in vlan_section.split(","):
+            item = item.strip()
+            if item:
+                vlan_id = item.split("(", 1)[0].strip()
+                vlan_ids.add(int(vlan_id))
+
+        return vlan_ids
+
+#数据做配置对比本地清单与交换机在线配置对比
+    def vlan_contrast(self, vlan_plan_param,vlan_ids_param):
             device_vlan_plan = []
+            print(vlan_ids_param)
             for vlan_row in vlan_plan_param:
-                if vlan_row["device_name"] == self.name:
+                if int(vlan_row["vlan_id"]) in vlan_ids_param:
                     device_vlan_plan.append(vlan_row)
                     print(f"下发配置表：{vlan_row['device_name']}：设备配置表{self.name}-一致")
                 else:
