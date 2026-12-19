@@ -1,6 +1,4 @@
 from netmiko import ConnectHandler
-
-
 class Vlan_category():
     def __init__(self,name,ip,username,password,device_type):
         self.name = name
@@ -38,13 +36,33 @@ class Vlan_category():
 #数据做配置对比本地清单与交换机在线配置对比
     def vlan_contrast(self, vlan_plan_param,vlan_ids_param):
             device_vlan_plan = []
-            print(vlan_ids_param)
+
             for vlan_row in vlan_plan_param:
                 if int(vlan_row["vlan_id"]) in vlan_ids_param:
-                    device_vlan_plan.append(vlan_row)
-                    print(f"下发配置表：{vlan_row['device_name']}：设备配置表{self.name}-一致")
-                else:
-                    device_vlan_plan.append(vlan_row)
-                    print(f"下发配置表：{vlan_row['device_name']}：设备配置表{self.name}不一致")
-            return device_vlan_plan
 
+                    print(f"下发配置表：{vlan_row['vlan_id']}-vlan已存在,bu加入集合")
+                else:
+                    device_vlan_plan.append(vlan_row['vlan_id'])
+                    print(f"下发配置表：{vlan_row['vlan_id']}vlan不存在 已经加进集合")
+                print(device_vlan_plan)
+            return device_vlan_plan
+#vlan下发配置
+    def vlan_command(self,device_vlan_plan):
+        vlan_send = ConnectHandler(
+            device_type=self.device_type,
+            host=self.ip,
+            username=self.username,
+            password=self.password,
+        )
+
+# 进入系统视图并批量下发（推荐用 send_config_set，自动处理模式）
+        cmds = []
+        for vid in device_vlan_plan:
+            cmds.append(f"vlan {vid}")
+            print("准备下发：", cmds)
+        if cmds:
+            command_accees= vlan_send.send_config_set(cmds)
+            print(f"vlan{device_vlan_plan}成功下发")
+            # 保存配置（华为/H3C按需处理 y/n）
+            vlan_send.send_command("save")
+            return command_accees

@@ -31,8 +31,10 @@ if __name__ == "__main__":
                     vlan_plan_argument = load_vlan_plan("config/vlans.csv")
                     vlan_ids_argument = vlan_object.parse_vlan_ids(vlan_accept)
                     device_vlan_plan = vlan_object.vlan_contrast(vlan_plan_argument,vlan_ids_argument)
-                    print(vlan_ids_argument)
+                    # print(vlan_ids_argument)
                     # print(device_vlan_plan)
+                    #调用下发命令方法
+                    vlan_object.vlan_command(device_vlan_plan)
                     #传vlan的切片值parse_vlan_ids
 
 
