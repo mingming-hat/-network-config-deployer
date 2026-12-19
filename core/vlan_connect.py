@@ -38,13 +38,17 @@ class Vlan_category():
             device_vlan_plan = []
 
             for vlan_row in vlan_plan_param:
-                if int(vlan_row["vlan_id"]) in vlan_ids_param:
-
-                    print(f"下发配置表：{vlan_row['vlan_id']}-vlan已存在,bu加入集合")
+                if vlan_row["device_name"] != self.name:
+                    print(f"当前设备不存在跳过")
+                    continue
+                    #本地清单表
+                vlan_id = int(vlan_row["vlan_id"])
+                if int(vlan_row["vlan_id"]) not in vlan_ids_param:
+                    print(f"VLAN {vlan_id} vlan不在列表里")
+                    device_vlan_plan.append(vlan_id)
+                    print(f"VLAN {vlan_row['state']} 当前状态执行添加vlan")
                 else:
-                    device_vlan_plan.append(vlan_row['vlan_id'])
-                    print(f"下发配置表：{vlan_row['vlan_id']}vlan不存在 已经加进集合")
-                print(device_vlan_plan)
+                    print(f"vlan已在不加入")
             return device_vlan_plan
 #vlan下发配置
     def vlan_command(self,device_vlan_plan):
